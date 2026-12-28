@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GugaMC Discord</title>
+  <meta name="robots" content="noindex">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050505;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+    }
+
+    img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin: 0 0 12px;
+    }
+
+    p {
+      color: #aaa;
+      font-size: 16px;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 13px 22px;
+      background: #5865F2;
+      color: white;
+      text-decoration: none;
+      border-radius: 9px;
+      font-weight: bold;
+    }
+
+    a:hover {
+      background: #4752c4;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <img src="https://gugamc.xyz/logo.png" alt="GugaMC">
+    <h1>Discord GugaMC</h1>
+    <p id="status">Przekierowywanie na Discorda...</p>
+    <a id="link" href="#" style="display:none;">Dołącz do Discorda</a>
+  </main>
+
+  <script>
+    async function redirectToDiscord() {
+      const status = document.getElementById("status");
+      const linkButton = document.getElementById("link");
+
+      try {
+        const response = await fetch("discord.txt");
+
+        if (!response.ok) {
+          throw new Error("Nie udało się pobrać linku.");
+        }
+
+        const invite = (await response.text()).trim();
+
+        if (!/^https:\/\/(discord\.gg\/|discord\.com\/invite\/)[a-zA-Z0-9-]+\/?$/.test(invite)) {
+          throw new Error("Nieprawidłowy link Discord.");
+        }
+
+        linkButton.href = invite;
+        linkButton.style.display = "inline-block";
+
+        window.location.replace(invite);
+      } catch (error) {
+        status.textContent = "Nie udało się przekierować. Spróbuj ponownie później.";
+      }
+    }
+
+    redirectToDiscord();
+  </script>
+</body>
+</html>
